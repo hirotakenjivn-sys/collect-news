@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ソース管理 - CollectNews</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1>ソース管理</h1>
+            <div class="header-actions">
+                <a href="/">&#x2190; 戻る</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="manage-container">
+        <div class="add-source-form">
+            <h2>ソースを追加</h2>
+            <div class="form-group">
+                <label>名前</label>
+                <input type="text" id="add-name" placeholder="例: Hacker News">
+            </div>
+            <div class="form-group">
+                <label>種類</label>
+                <select id="add-type">
+                    <option value="rss">RSS</option>
+                    <option value="scraper">スクレイパー</option>
+                    <option value="api">API</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>URL</label>
+                <input type="text" id="add-url" placeholder="https://example.com/feed">
+            </div>
+            <div class="form-group" id="config-group" style="display:none">
+                <label>設定 (JSON)</label>
+                <textarea id="add-config" placeholder='{"article_selector": "article", "title_selector": "h2 a"}'>{}</textarea>
+            </div>
+            <button class="btn btn-primary" onclick="addSource()">追加</button>
+        </div>
+
+        <div id="sources-list"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/js/manage.js"></script>
+</body>
+</html>

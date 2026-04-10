@@ -1,0 +1,226 @@
+sources:
+  # ========== Steel Industry ==========
+  - name: "World Steel Association"
+    type: rss
+    url: "https://worldsteel.org/feed/"
+    config:
+      max_items: 5
+
+  - name: "AIST Steel News"
+    type: scraper
+    url: "https://www.aist.org/steel-news"
+    config:
+      article_selector: "h5"
+      title_selector: "a"
+      link_selector: "a"
+      content_selector: "a"
+      max_items: 5
+
+  # Steel Times International - returns 403 to bots; not scrapable with requests+BS4
+  # No RSS feed found. Removed until alternative access method available.
+  # - name: "Steel Times International"
+  #   type: scraper
+  #   url: "https://www.steeltimesint.com/"
+
+  - name: "SteelOrbis"
+    type: scraper
+    url: "https://www.steelorbis.com/steel-news/latest-news/"
+    config:
+      article_selector: "h3"
+      title_selector: "a"
+      link_selector: "a"
+      content_selector: "a"
+      max_items: 5
+
+  # Kallanish Steel - returns 403 to bots; paywall site, not scrapable
+  # - name: "Kallanish Steel"
+  #   type: scraper
+  #   url: "https://www.kallanish.com/en/news/steel/"
+
+  - name: "鉄鋼新聞"
+    type: scraper
+    url: "https://www.japanmetaldaily.com/"
+    config:
+      article_selector: ".article-list-item"
+      title_selector: "a"
+      link_selector: "a"
+      content_selector: "a"
+      max_items: 5
+
+  - name: "日刊工業新聞"
+    type: rss
+    url: "http://www.nikkan.co.jp/rss/nksrdf.rdf"
+    config:
+      max_items: 5
+
+  - name: "PR TIMES"
+    type: rss
+    url: "https://prtimes.jp/index.rdf"
+    config:
+      max_items: 5
+
+  # ========== Tech / AI ==========
+  - name: "Hacker News"
+    type: rss
+    url: "https://hnrss.org/frontpage"
+    config:
+      max_items: 5
+
+  - name: "Reddit r/technology"
+    type: rss
+    url: "https://www.reddit.com/r/technology/top/.rss?t=day"
+    config:
+      max_items: 5
+      use_requests: true
+
+  - name: "Reddit r/MachineLearning"
+    type: rss
+    url: "https://www.reddit.com/r/MachineLearning/top/.rss?t=day"
+    config:
+      max_items: 5
+      use_requests: true
+
+  # Anthropic Blog - Next.js/React SPA, content rendered client-side from JSON
+  # Not scrapable with simple requests+BS4; no RSS feed available
+  # Consider using a headless browser or monitoring their research page
+  # - name: "Anthropic Blog"
+  #   type: scraper
+  #   url: "https://www.anthropic.com/news"
+
+  - name: "Hugging Face Blog"
+    type: rss
+    url: "https://huggingface.co/blog/feed.xml"
+    config:
+      max_items: 5
+
+  - name: "TechCrunch AI"
+    type: rss
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    config:
+      max_items: 5
+
+  - name: "arXiv cs.AI"
+    type: rss
+    url: "https://rss.arxiv.org/rss/cs.AI"
+    config:
+      max_items: 5
+      use_requests: true
+
+  # Papers With Code now redirects to HuggingFace
+  - name: "Papers With Code (HuggingFace)"
+    type: scraper
+    url: "https://huggingface.co/papers/trending"
+    config:
+      article_selector: "h3"
+      title_selector: "a[href^='/papers/']"
+      link_selector: "a[href^='/papers/']"
+      content_selector: "a"
+      max_items: 5
+
+  # ========== Vietnam ==========
+  - name: "Báo Chính Phủ"
+    type: rss
+    url: "https://baochinhphu.vn/rss"
+    config:
+      max_items: 5
+      use_requests: true
+
+  - name: "VietnamPlus"
+    type: scraper
+    url: "https://en.vietnamplus.vn/"
+    config:
+      article_selector: "article, .story, .news-item, .item"
+      title_selector: "h2 a, h3 a, a"
+      link_selector: "h2 a, h3 a, a"
+      content_selector: "p"
+      max_items: 5
+
+  - name: "VnExpress International"
+    type: rss
+    url: "https://e.vnexpress.net/rss/news.rss"
+    config:
+      max_items: 5
+
+  - name: "Vietnam News"
+    type: scraper
+    url: "https://vietnamnews.vn/"
+    config:
+      article_selector: "article, .story, .news-item, .item"
+      title_selector: "h2 a, h3 a, a"
+      link_selector: "h2 a, h3 a, a"
+      content_selector: "p"
+      max_items: 5
+
+  - name: "Tuổi Trẻ"
+    type: rss
+    url: "https://tuoitre.vn/rss/tin-moi-nhat.rss"
+    config:
+      max_items: 5
+
+  - name: "Thanh Niên"
+    type: rss
+    url: "https://thanhnien.vn/rss/home.rss"
+    config:
+      max_items: 5
+
+  # ========== Japan ==========
+  - name: "Japan Times"
+    type: rss
+    url: "https://www.japantimes.co.jp/feed/"
+    config:
+      max_items: 5
+
+  - name: "NHK News"
+    type: rss
+    url: "https://www.nhk.or.jp/rss/news/cat0.xml"
+    config:
+      max_items: 5
+
+  - name: "Yahoo!ニュース"
+    type: rss
+    url: "https://news.yahoo.co.jp/rss/topics/top-picks.xml"
+    config:
+      max_items: 5
+
+  # ========== Industry / Engineering ==========
+  - name: "Hackster.io"
+    type: rss
+    url: "https://www.hackster.io/news.rss"
+    config:
+      max_items: 5
+
+  # Industry Week - returns 403 to bots (both site and RSS feed)
+  # Not scrapable with requests+BS4
+  # - name: "Industry Week"
+  #   type: scraper
+  #   url: "https://www.industryweek.com/"
+
+  # Manufacturing Engineering (SME) - /smemedia/ returns 404
+  # - name: "Manufacturing Engineering"
+  #   type: scraper
+  #   url: "https://www.advancedmanufacturing.org/news-desk/"
+
+  - name: "Manufacturing Dive"
+    type: rss
+    url: "https://www.manufacturingdive.com/feeds/news/"
+    config:
+      max_items: 10
+
+  # ========== Metal Press / Metal Forming ==========
+  - name: "PMA (Precision Metalforming)"
+    type: rss
+    url: "https://www.pma.org/rss"
+    config:
+      max_items: 10
+
+  - name: "機械新聞"
+    type: rss
+    url: "https://www.kikai-news.net/feed/"
+    config:
+      max_items: 10
+
+  - name: "日経xTECH ものづくり"
+    type: rss
+    url: "https://xtech.nikkei.com/rss/xtech-mono.rdf"
+    config:
+      max_items: 10

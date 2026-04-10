@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(PYTHONIOENCODING=utf-8 python:*)",
+      "Bash(disown)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5001/)",
+      "WebSearch",
+      "WebFetch(domain:www.steeltimesint.com)",
+      "WebFetch(domain:www.steelorbis.com)",
+      "WebFetch(domain:www.japanmetaldaily.com)",
+      "WebFetch(domain:www.anthropic.com)",
+      "WebFetch(domain:paperswithcode.com)",
+      "WebFetch(domain:baochinhphu.vn)",
+      "WebFetch(domain:www.industryweek.com)",
+      "WebFetch(domain:www.kallanish.com)",
+      "WebFetch(domain:www.sme.org)",
+      "WebFetch(domain:worldsteel.org)",
+      "WebFetch(domain:www.aist.org)",
+      "WebFetch(domain:www.advancedmanufacturing.org)",
+      "Bash(pkill -f \"python run.py\")",
+      "Bash(start:*)"
+    ]
+  }
+}

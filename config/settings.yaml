@@ -1,0 +1,19 @@
+app:
+  host: "0.0.0.0"
+  port: 5001
+  debug: false
+
+collection:
+  interval_minutes: 30
+  request_timeout: 15
+  user_agent: "CollectNews/1.0"
+
+summarization:
+  enabled: true
+  model: "claude-haiku-4-5-20251001"
+  batch_size: 20
+  max_content_length: 500
+  interval_minutes: 60
+
+database:
+  path: "data/news.db"

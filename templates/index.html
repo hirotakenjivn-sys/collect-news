@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CollectNews</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1>CollectNews</h1>
+            <div class="header-actions">
+                <button class="btn-collect" onclick="collectNow()" title="今すぐ収集">&#x21bb;</button>
+                <a href="/manage">&#x2699;</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="filters">
+        <button class="filter-btn active" data-filter="all" data-mode="top">新着</button>
+        <button class="filter-btn" data-filter="read" data-mode="all">アーカイブ</button>
+        <button class="filter-btn" data-filter="bookmarked" data-mode="all">ブックマーク</button>
+    </nav>
+
+    <div class="source-filter">
+        <select id="source-select">
+            <option value="">すべてのソース</option>
+        </select>
+    </div>
+
+    <main class="feed" id="feed"></main>
+
+    <div id="sentinel" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
