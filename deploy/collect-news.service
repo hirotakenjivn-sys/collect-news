@@ -5,10 +5,10 @@ After=network.target
 [Service]
 User=pi
 WorkingDirectory=/home/pi/collect-news
+EnvironmentFile=/home/pi/collect-news/.env
 ExecStart=/home/pi/collect-news/venv/bin/python -m waitress --host=127.0.0.1 --port=5001 --threads=2 run:app
 Restart=always
 RestartSec=5
-Environment=ANTHROPIC_API_KEY=
 
 [Install]
 WantedBy=multi-user.target

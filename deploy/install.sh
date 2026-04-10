@@ -17,19 +17,22 @@ pip install -r requirements.txt
 mkdir -p data
 python scripts/init_db.py
 
-# Install systemd service
+# First run: collect + score
+python scripts/daily.py
+
+# Install systemd service for Flask
 sudo cp deploy/collect-news.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable collect-news
 sudo systemctl start collect-news
 
-# Cron jobs
-(crontab -l 2>/dev/null; echo "*/30 * * * * cd $APP_DIR && venv/bin/python scripts/collect.py >> data/collect.log 2>&1") | crontab -
-(crontab -l 2>/dev/null; echo "0 * * * * cd $APP_DIR && venv/bin/python scripts/summarize.py >> data/summarize.log 2>&1") | crontab -
+# Cron: every day at 4:00 AM
+(crontab -l 2>/dev/null | grep -v 'collect-news'; echo "0 4 * * * cd $APP_DIR && venv/bin/python scripts/daily.py >> data/daily.log 2>&1") | crontab -
 
 echo ""
 echo "=== Setup complete ==="
-echo "Flask running on http://localhost:5001"
+echo "Flask: http://localhost:5001"
+echo "Cron:  daily.py at 4:00 AM"
 echo ""
 echo "Next: Set up Cloudflare Tunnel"
 echo "  cloudflared tunnel login"
